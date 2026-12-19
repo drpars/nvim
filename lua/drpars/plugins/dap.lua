@@ -35,7 +35,8 @@ return {
 			-- debugpy'ı mason'ın kendi venv'inden veriyoruz; bu yorumcu yalnız
 			-- adaptörü koşturuyor, hata ayıklanan program kendi venv'ini kullanıyor
 			-- (dap-python VIRTUAL_ENV ve .venv/venv/env dizinlerini kendisi buluyor).
-			local debugpy = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python"
+			local debugpy = vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/"
+				.. (vim.fn.has("win32") == 1 and "Scripts/python.exe" or "bin/python")
 			if vim.uv.fs_stat(debugpy) then
 				require("dap-python").setup(debugpy)
 			else

@@ -12,7 +12,8 @@ return {
 		-- yolluyor, o da sekmeyi kendi penceresinin durduğu workspace'te açıyor;
 		-- yeni pencere doğmadığı için Hyprland yerleştirecek bir şey bulamıyor.
 		-- Argüman geçebiliyoruz: term_cmd komutu `sh -c` ile koşturuyor.
-		browser = "firefox --new-window",
+		-- Windows'ta Hyprland yok, varsayılan tarayıcı yeterli.
+		browser = vim.fn.has("win32") == 1 and "default" or "firefox --new-window",
 	},
 	keys = {
 		{ "<leader>p",  "",                             desc = "+preview", mode = { "n", "v" } },

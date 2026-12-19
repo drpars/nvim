@@ -54,6 +54,17 @@ local diller = {
 	"yaml",
 }
 
+-- Windows'ta tree-sitter CLI derleyici olarak cl.exe (MSVC) arıyor. O yoksa ve
+-- gcc varsa (scoop) onu göster; yoksa :TSUpdate'te hiçbir gramer derlenmiyor.
+if
+	vim.fn.has("win32") == 1
+	and not vim.env.CC
+	and vim.fn.executable("cl") == 0
+	and vim.fn.executable("gcc") == 1
+then
+	vim.env.CC = "gcc"
+end
+
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
