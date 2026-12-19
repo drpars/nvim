@@ -73,7 +73,7 @@ nvim
 | Önizleme tarayıcısı | Firefox, yeni pencere | Varsayılan tarayıcı |
 | Ayrıştırıcı derleyicisi | Sistem derleyicisi | MSVC yoksa `gcc` |
 
-Windows'ta `chmod` kısayolları (`<leader>+`, `<leader>-`) ve açılış ekranındaki "Config" seçeneği çalışmaz.
+Windows'ta `chmod` kısayolları (`<leader>+`, `<leader>-`) çalışmaz.
 
 ## Dosya düzeni
 

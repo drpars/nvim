@@ -58,7 +58,8 @@ return {
 							key_format = " %s",
 						},
 						{
-							action = "Telescope file_browser path=~/.config/nvim/lua/drpars",
+							-- stdpath: klasör Linux'ta ~/.config/nvim, Windows'ta %LOCALAPPDATA%\nvim.
+							action = 'lua require("telescope").extensions.file_browser.file_browser({ path = vim.fn.stdpath("config") .. "/lua/drpars" })',
 							desc = " Config",
 							icon = " ",
 							key = "c",
